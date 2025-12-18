@@ -1,0 +1,14 @@
+package ma.abdellah_el_moutaouakil.backend.repositories;
+
+import ma.abdellah_el_moutaouakil.backend.entities.Project;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface ProjectRepository extends JpaRepository<Project,Long> {
+    @EntityGraph(attributePaths = {"tasks"})
+    Optional<Project> findById(Long projectId);
+}
