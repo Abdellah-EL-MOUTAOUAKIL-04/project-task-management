@@ -4,9 +4,13 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
+@Data @AllArgsConstructor @NoArgsConstructor
 public class TaskRequestDTO {
     @NotBlank(message = "Task title is required")
     @Size(min = 3, max = 150, message = "Task title must be between 3 and 150 characters")

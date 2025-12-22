@@ -22,7 +22,9 @@ public class TaskMapper {
     }
 
     public Task toEntity(TaskRequestDTO requestDTO) {
-        return modelMapper.map(requestDTO, Task.class);
+        Task task = modelMapper.map(requestDTO, Task.class);
+        task.setId(null);
+        return task;
     }
     public Task updateDTOToEntity(TaskUpdateRequestDTO updateDTO) {
         return modelMapper.map(updateDTO, Task.class);

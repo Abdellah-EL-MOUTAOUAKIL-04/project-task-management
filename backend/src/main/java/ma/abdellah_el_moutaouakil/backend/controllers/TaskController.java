@@ -37,7 +37,7 @@ public class TaskController {
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
     }
 
-    @PatchMapping("/{taskId}")
+    @PutMapping("/{taskId}")
     public ResponseEntity<TaskResponseDTO> updateTask(@PathVariable Long taskId,
                                                       @Valid @RequestBody TaskUpdateRequestDTO updateDTO) {
         Task taskUpdates = taskMapper.updateDTOToEntity(updateDTO);

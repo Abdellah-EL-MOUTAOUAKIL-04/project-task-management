@@ -10,5 +10,5 @@ import java.util.Optional;
 @Repository
 public interface ProjectRepository extends JpaRepository<Project,Long> {
     @EntityGraph(attributePaths = {"tasks"})
-    Optional<Project> findById(Long projectId);
+    Optional<Project> findWithTasksById(Long projectId);
 }

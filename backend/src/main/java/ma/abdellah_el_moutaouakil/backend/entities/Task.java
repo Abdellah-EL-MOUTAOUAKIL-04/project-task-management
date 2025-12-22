@@ -1,15 +1,13 @@
 package ma.abdellah_el_moutaouakil.backend.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 
-@Entity  @Data @NoArgsConstructor @AllArgsConstructor @Builder
+@Entity  @Data @ToString(exclude = "project") @NoArgsConstructor @AllArgsConstructor @Builder
 public class Task {
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
@@ -21,5 +19,6 @@ public class Task {
     private LocalDate dueDate;
     private boolean isCompleted =false;
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonBackReference
     private Project project;
 }

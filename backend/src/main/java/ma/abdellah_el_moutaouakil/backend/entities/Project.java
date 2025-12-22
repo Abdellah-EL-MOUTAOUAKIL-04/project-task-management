@@ -1,22 +1,22 @@
 package ma.abdellah_el_moutaouakil.backend.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@Entity @Data @NoArgsConstructor @AllArgsConstructor @Builder
+@Entity @Data @ToString(exclude = "tasks") @NoArgsConstructor @AllArgsConstructor @Builder
 public class Project {
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     @NotBlank @NotEmpty
     private String title;
     private String description;
-    @OneToMany (fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Task> tasks;
+    @OneToMany (mappedBy="project",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<Task> tasks=new ArrayList<>();
 }

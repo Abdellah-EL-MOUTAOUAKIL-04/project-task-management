@@ -29,8 +29,10 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public Project getProjectDetails(Long projectId) {
-        return projectRepository.findById(projectId)
+        Project project = projectRepository.findWithTasksById(projectId)
                 .orElseThrow(() -> new ProjectNotFoundException("Project not found with id: " + projectId));
+        System.out.println("Project Details: " + project);
+        return project;
     }
 
     @Override
