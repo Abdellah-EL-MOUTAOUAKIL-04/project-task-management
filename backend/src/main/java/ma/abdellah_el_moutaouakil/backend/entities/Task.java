@@ -17,7 +17,8 @@ public class Task {
     private String description;
     @NotBlank
     private LocalDate dueDate;
-    private boolean isCompleted =false;
+    @Builder.Default
+    private boolean isCompleted = false;
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonBackReference
     private Project project;

@@ -25,6 +25,10 @@ public class ProjectMapper {
     public ProjectDetailsResponseDTO toDetailsResponseDTO(Project project) {
         ProjectDetailsResponseDTO dto = modelMapper.map(project, ProjectDetailsResponseDTO.class);
 
+        if (project.getOwner() != null) {
+            dto.setOwnerUsername(project.getOwner().getUsername());
+        }
+
         List<TaskResponseDTO> taskDTOs = project.getTasks().stream()
                 .map(task -> modelMapper.map(task, TaskResponseDTO.class))
                 .collect(Collectors.toList());

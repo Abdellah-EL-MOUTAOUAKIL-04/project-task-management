@@ -19,7 +19,7 @@ public class BackendApplication {
         SpringApplication.run(BackendApplication.class, args);
     }
 
-    @Bean
+    //@Bean
     CommandLineRunner init(ProjectService projectService, TaskService taskService) {
         return args -> {
             Project project1= Project.builder()

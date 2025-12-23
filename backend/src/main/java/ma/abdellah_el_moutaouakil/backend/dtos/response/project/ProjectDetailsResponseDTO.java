@@ -12,5 +12,6 @@ public class ProjectDetailsResponseDTO {
     private Long id;
     private String title;
     private String description;
+    private String ownerUsername;
     private List<TaskResponseDTO> tasks;
 }
