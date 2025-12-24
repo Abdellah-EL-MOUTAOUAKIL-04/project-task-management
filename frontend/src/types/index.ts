@@ -8,7 +8,18 @@ export interface LoginDTO {
   password: string;
 }
 
+export interface LoginCredentials {
+  username: string;
+  password: string;
+}
+
 export interface RegisterDTO {
+  username: string;
+  password: string;
+  roles?: string[];
+}
+
+export interface RegisterData {
   username: string;
   password: string;
   roles?: string[];

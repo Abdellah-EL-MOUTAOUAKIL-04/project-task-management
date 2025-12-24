@@ -1,0 +1,14 @@
+target/
+.mvn/
+mvnw
+mvnw.cmd
+.git
+.gitignore
+README.md
+*.log
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+

@@ -1,0 +1,78 @@
+
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: project-task-management-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: project_task_management_db
+      MYSQL_USER: projectuser
+      MYSQL_PASSWORD: projectpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - project-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: project-task-management-backend
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/project_task_management_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: projectuser
+      SPRING_DATASOURCE_PASSWORD: projectpassword
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: project_task_management_db
+      MYSQL_USER: projectuser
+      MYSQL_PASSWORD: projectpassword
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - project-network
+    command: >
+      sh -c "
+        echo 'Waiting for MySQL to be ready...';
+        while ! nc -z mysql 3306; do
+          sleep 2;
+          echo 'MySQL is unavailable - sleeping';
+        done;
+        echo 'MySQL is up - starting application';
+        java -jar /app/app.jar
+      "
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: project-task-management-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - project-network
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+
+networks:
+  project-network:
+    driver: bridge

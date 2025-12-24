@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useLogout } from '@/hooks';
 import { Button } from '../common';
 
@@ -8,7 +7,6 @@ interface LayoutProps {
 }
 
 export const Layout = ({ children }: LayoutProps) => {
-  const navigate = useNavigate();
   const logout = useLogout();
   const token = localStorage.getItem('token');
 
